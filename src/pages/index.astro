@@ -4,8 +4,8 @@ import Nav from '@/components/Nav.astro'
 import Footer from '@/components/Footer.astro'
 import Hero from '@/components/Hero.astro'
 import Platforms from '@/components/Platforms.astro'
+import ProductShowcase from '@/components/ProductShowcase.astro'
 import Features from '@/components/Features.astro'
-import Screenshots from '@/components/Screenshots.astro'
 import Access from '@/components/Access.astro'
 import Steps from '@/components/Steps.astro'
 import Faq from '@/components/Faq.astro'
@@ -19,8 +19,72 @@ import Faq from '@/components/Faq.astro'
   <main>
     <Hero />
     <Platforms />
+
+    <ProductShowcase
+      id="android-app"
+      eyebrow="Android app"
+      title="The full cinema in your pocket"
+      lead="The native Android app is the flagship experience — fast, offline-ready, and always up to date. Sideload the APK once and it keeps itself current."
+      bullets={[
+        'Offline downloads with smart storage management',
+        'Continue watching synced across devices',
+        'Picture-in-picture and background playback',
+        'New-release notifications the moment they drop',
+      ]}
+      cta={{ label: 'Download for Android', href: '/download#android' }}
+      variant="phone"
+      shots={[
+        { label: 'Home', art: 'shelves' },
+        { label: 'Details', art: 'details' },
+        { label: 'Player', art: 'player' },
+        { label: 'Downloads', art: 'downloads' },
+      ]}
+    />
+
+    <ProductShowcase
+      id="web-app"
+      eyebrow="Web & iPhone"
+      title="No install needed — or install it anyway"
+      lead="Open OlssonStreams in any browser and start watching instantly. On iPhone, add it to your home screen for a native feel with offline downloads."
+      bullets={[
+        'Works on desktop, laptop, Android and iPhone browsers',
+        'Installable PWA — app icon, full screen, offline support',
+        'Same account, progress and downloads as the Android app',
+        'Zero app-store friction — just open and watch',
+      ]}
+      cta={{ label: 'Open the web app', href: 'https://olsson-streams.pages.dev' }}
+      variant="phone"
+      reverse
+      shots={[
+        { label: 'Search', art: 'search' },
+        { label: 'Series', art: 'episodes' },
+        { label: 'Notifications', art: 'notifications' },
+        { label: 'Player', art: 'player' },
+      ]}
+    />
+
+    <ProductShowcase
+      id="tv-app"
+      eyebrow="Smart TV"
+      title="Built for the living room"
+      lead="A dedicated Android TV app designed for the 10-foot experience — lean-back browsing, big artwork, and remote-first navigation."
+      bullets={[
+        'D-pad friendly rails and grids',
+        'Pair from your phone — never type codes with a remote',
+        'Your own device slot on the same access code',
+        'In-app updates keep the TV current',
+      ]}
+      cta={{ label: 'TV download & setup', href: '/download#tv' }}
+      variant="tv"
+      shots={[
+        { label: 'Home rails', art: 'shelves' },
+        { label: 'Now playing', art: 'player' },
+        { label: 'Series guide', art: 'episodes' },
+        { label: 'Search', art: 'search' },
+      ]}
+    />
+
     <Features />
-    <Screenshots />
     <Access />
     <Steps />
     <Faq />
@@ -33,7 +97,7 @@ import Faq from '@/components/Faq.astro'
           Start watching tonight
         </h2>
         <p class="relative mx-auto mt-3 max-w-md text-[14.5px] leading-7 text-text-muted">
-          Get your access code and pick your screen — phone, browser, iPhone or TV.
+          New access codes come with a free month — get yours and pick your screen.
         </p>
         <div class="relative mt-7 flex flex-wrap justify-center gap-3">
           <a href="/download" class="rounded-full bg-accent-fill px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-accent-fill-pressed">
