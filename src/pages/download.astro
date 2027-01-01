@@ -2,11 +2,14 @@
 import Base from '@/layouts/Base.astro'
 import Nav from '@/components/Nav.astro'
 import Footer from '@/components/Footer.astro'
-import { fetchAppVersion, PWA_URL, RELEASES_URL } from '@/lib/site'
+import { fetchAppVersion, fetchTvAppVersion, PWA_URL, RELEASES_URL } from '@/lib/site'
 
 const version = await fetchAppVersion()
+const tvVersion = await fetchTvAppVersion()
 const hasApk = version.apkUrl !== ''
 const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersionName}` : 'Latest release'
+const tvVersionLabel = tvVersion.latestVersionName !== '' ? `v${tvVersion.latestVersionName}` : 'Latest release'
+const hasTvApk = tvVersion.apkUrl !== ''
 ---
 
 <Base
@@ -127,7 +130,10 @@ const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersio
     <section id="tv" class="reveal mt-4 scroll-mt-24 rounded-card border border-border bg-surface p-6 sm:p-8">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 class="text-[20px] font-bold">Smart TV — Android TV</h2>
+          <div class="flex items-center gap-3">
+            <h2 class="text-[20px] font-bold">Smart TV — Android TV</h2>
+            <span class="rounded-full bg-accent/15 px-2.5 py-1 text-[11px] font-bold text-accent-text">{tvVersionLabel}</span>
+          </div>
           <p class="mt-2 max-w-lg text-[13.5px] leading-6 text-text-muted">
             A dedicated lean-back app for Android TV. Install it on your TV, then
             pair it from your phone or browser — you never type the access code
@@ -136,8 +142,13 @@ const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersio
         </div>
         <div class="flex shrink-0 flex-col items-start gap-2 sm:items-end">
           <a
-            href={RELEASES_URL}
-            class="inline-flex items-center gap-2 rounded-full bg-accent-fill px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-accent-fill-pressed"
+            href={tvVersion.apkUrl}
+            download
+            class={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-[14px] font-bold transition-colors ${
+              hasTvApk
+                ? 'bg-accent-fill text-white hover:bg-accent-fill-pressed'
+                : 'pointer-events-none bg-surface-variant text-text-subtle'
+            }`}
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
             Download TV APK
@@ -150,6 +161,11 @@ const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersio
           </a>
         </div>
       </div>
+      {tvVersion.releaseNotes !== '' && (
+        <p class="mt-4 border-t border-border/60 pt-4 text-[12.5px] text-text-subtle">
+          <span class="font-semibold text-text-muted">What's new:</span> {tvVersion.releaseNotes}
+        </p>
+      )}
       <p class="mt-4 rounded-lg border border-border/60 bg-bg/60 px-4 py-3 text-[12.5px] leading-6 text-text-subtle">
         <span class="font-semibold text-text-muted">Setup:</span> install the TV
         app, open it to get a pairing code, then approve the code from your
