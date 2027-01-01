@@ -36,7 +36,7 @@ const galleryCols = variant === 'phone' ? 'grid-cols-2' : 'sm:grid-cols-2'
     <div class={`grid gap-4 ${galleryCols} ${variant === 'tv' ? 'gap-6' : ''}`}>
       {shots.map((shot, index) => (
         <div class="reveal" style={`--reveal-delay: ${index * 90}ms`}>
-          <Frame label={shot.label}>
+          <Frame>
             <img src={shot.src} alt={shot.label} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
           </Frame>
         </div>

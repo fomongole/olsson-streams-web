@@ -1,6 +1,6 @@
 ---
 interface Props {
-  label: string
+  label?: string
 }
 const { label } = Astro.props
 ---
@@ -11,9 +11,11 @@ const { label } = Astro.props
   <div class="rounded-2xl border border-border bg-surface p-2 shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
     <div class="relative aspect-video overflow-hidden rounded-xl bg-gradient-to-b from-surface-variant to-bg">
       <slot />
-      <p class="absolute inset-x-0 bottom-2.5 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-text-subtle">
-        {label}
-      </p>
+      {label && (
+        <p class="absolute inset-x-0 bottom-2.5 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-text-subtle">
+          {label}
+        </p>
+      )}
     </div>
     <div class="mx-auto mt-1.5 h-1.5 w-16 rounded-full bg-surface-variant" aria-hidden="true"></div>
     <div class="mx-auto -mt-0.5 h-2 w-24 rounded-b-lg bg-surface-variant/60" aria-hidden="true"></div>
