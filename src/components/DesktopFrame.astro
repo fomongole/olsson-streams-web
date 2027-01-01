@@ -6,16 +6,16 @@ const { label } = Astro.props
 ---
 
 <!-- Browser-chrome frame for desktop/web screenshots. -->
-<div class="relative mx-auto w-full max-w-[520px]">
-  <div class="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
-    <div class="flex items-center gap-2 border-b border-border bg-surface-variant px-3 py-2">
-      <span class="flex gap-1.5" aria-hidden="true">
-        <i class="h-2.5 w-2.5 rounded-full bg-border"></i>
-        <i class="h-2.5 w-2.5 rounded-full bg-border"></i>
-        <i class="h-2.5 w-2.5 rounded-full bg-border"></i>
+<div class="@container relative mx-auto w-full max-w-[520px]">
+  <div class="overflow-hidden rounded-[2.4cqw] bg-surface shadow-[0_16px_40px_rgba(0,0,0,0.45)] ring-1 ring-[#46566a]">
+    <div class="flex h-[clamp(18px,7cqw,30px)] items-center gap-2 bg-surface-variant px-[2.5cqw]">
+      <span class="flex gap-[1.2cqw]" aria-hidden="true">
+        <i class="size-[clamp(5px,1.9cqw,9px)] rounded-full bg-[#ff5f57]"></i>
+        <i class="size-[clamp(5px,1.9cqw,9px)] rounded-full bg-[#febc2e]"></i>
+        <i class="size-[clamp(5px,1.9cqw,9px)] rounded-full bg-[#28c840]"></i>
       </span>
-      <span class="ml-2 flex h-5 flex-1 items-center rounded-full bg-bg px-3 text-[10px] text-text-subtle">
-        olsson-streams.pages.dev
+      <span class="ml-1 flex h-[70%] min-w-0 flex-1 items-center justify-center rounded-full bg-bg px-3 text-[clamp(8px,2.8cqw,11px)] text-text-subtle">
+        <span class="truncate">olsson-streams.pages.dev</span>
       </span>
     </div>
     <div class="relative aspect-video bg-bg">

@@ -8,9 +8,13 @@ const { label } = Astro.props
 
 <!-- Placeholder device frame for screenshots — swap the inner content for
      real captures later; the frame styling stays. -->
-<div class="relative mx-auto w-full max-w-[300px]">
-  <div class="rounded-[13%/6%] border border-border bg-surface p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
-    <div class="relative aspect-[9/19.5] overflow-hidden rounded-[11%/5%] bg-bg">
+<div class="@container relative mx-auto w-full max-w-[300px]">
+  <!-- Side buttons sit just outside the body, like the hardware. Sizes are in
+       cqw so the bezel stays in proportion at every frame width. -->
+  <span class="absolute -left-[0.7cqw] top-[20%] h-[13%] w-[0.7cqw] rounded-l-sm bg-[#46566a]" aria-hidden="true"></span>
+  <span class="absolute -right-[0.7cqw] top-[27%] h-[9%] w-[0.7cqw] rounded-r-sm bg-[#46566a]" aria-hidden="true"></span>
+  <div class="rounded-[13.4cqw] bg-black p-[1.4cqw] shadow-[0_16px_40px_rgba(0,0,0,0.45)] ring-1 ring-[#46566a]">
+    <div class="relative aspect-[9/19.5] overflow-hidden rounded-[12cqw] bg-bg">
       <slot />
       {label && (
         <p class="absolute inset-x-0 bottom-3 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-text-subtle">

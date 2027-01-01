@@ -2,6 +2,7 @@
 import DeviceFrame from './DeviceFrame.astro'
 import TvFrame from './TvFrame.astro'
 import DesktopFrame from './DesktopFrame.astro'
+import Shot from './Shot.astro'
 import type { Showcase } from '@/data/content'
 
 type Props = Showcase
@@ -21,11 +22,11 @@ const phone = variant === 'phone'
       </ul>
       <a href={cta.href} class="btn btn-primary btn-md mt-7">{cta.label}</a>
     </div>
-    <div class:list={['min-w-0 gap-4', phone ? 'flex snap-x snap-mandatory overflow-x-auto pb-4 sm:grid sm:grid-cols-4 sm:overflow-visible' : 'grid sm:grid-cols-2']}>
+    <div class:list={['min-w-0 gap-4', phone ? 'flex snap-x snap-mandatory overflow-x-auto px-0.5 pb-4 pt-0.5 sm:grid sm:grid-cols-4 sm:overflow-visible sm:p-0 sm:pb-4' : 'grid sm:grid-cols-2']}>
       {shots.map((shot) => (
         <div class:list={[phone && 'w-[62%] shrink-0 snap-center sm:w-auto']}>
           <Frame>
-            <img src={shot.src} alt={`${title}: ${shot.label} screen`} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+            <Shot src={shot.src} alt={`${title}: ${shot.label} screen`} title={`${eyebrow}: ${shot.label}`} group={id} loading="lazy" />
           </Frame>
           <p class="mt-2 text-center text-[13px] text-text-subtle">{shot.label}</p>
         </div>

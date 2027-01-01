@@ -1,0 +1,75 @@
+<!-- Screenshot viewer: a native modal <dialog> styled as a desktop window.
+     Any [data-shot] button on the page opens it (see Shot.astro). The image
+     is shown whole, so nothing the thumbnail frame crops is lost.
+     `m-auto` is required: Tailwind's preflight removes the dialog's centering. -->
+<dialog
+  id="lightbox"
+  aria-labelledby="lightbox-title"
+  class="m-auto max-h-[calc(100dvh-1.5rem)] min-w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-border bg-surface p-0 text-white shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop:bg-black/80"
+>
+  <div class="flex h-12 items-center border-b border-border bg-surface-variant pl-4 pr-1">
+    <!-- w-0 keeps a long title from widening the window past the image. -->
+    <p id="lightbox-title" class="w-0 flex-1 truncate text-[13px] font-semibold"></p>
+    <div id="lightbox-nav" class="flex items-center">
+      <span id="lightbox-count" class="px-1 text-[12px] tabular-nums text-text-muted" aria-live="polite"></span>
+      <button type="button" data-step="-1" class="flex size-10 cursor-pointer items-center justify-center rounded-lg text-text-muted hover:bg-bg hover:text-white" aria-label="Previous screenshot">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+      </button>
+      <button type="button" data-step="1" class="flex size-10 cursor-pointer items-center justify-center rounded-lg text-text-muted hover:bg-bg hover:text-white" aria-label="Next screenshot">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </button>
+    </div>
+    <button type="button" data-close autofocus class="flex size-10 cursor-pointer items-center justify-center rounded-lg text-text-muted hover:bg-[#c42b1c] hover:text-white" aria-label="Close">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  </div>
+  <div class="flex justify-center bg-black">
+    <img id="lightbox-img" alt="" class="block h-auto max-h-[calc(100dvh-4.5rem-2px)] w-auto max-w-[calc(100vw-1.5rem-2px)] object-contain" />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox')
+
+  if (dialog) {
+    const image = dialog.querySelector<HTMLImageElement>('#lightbox-img')!
+    const title = dialog.querySelector<HTMLElement>('#lightbox-title')!
+    const count = dialog.querySelector<HTMLElement>('#lightbox-count')!
+    const nav = dialog.querySelector<HTMLElement>('#lightbox-nav')!
+    let shots: HTMLElement[] = []
+    let index = 0
+
+    const show = (next: number) => {
+      index = (next + shots.length) % shots.length
+      const { shot = '', title: name = '' } = shots[index].dataset
+      image.src = shot
+      image.alt = name
+      title.textContent = name
+      count.textContent = `${index + 1} / ${shots.length}`
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-shot]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        shots = [...document.querySelectorAll<HTMLElement>(`[data-shot][data-group="${trigger.dataset.group}"]`)]
+        nav.hidden = shots.length < 2
+        show(shots.indexOf(trigger))
+        dialog.showModal()
+      })
+    })
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as Element
+      // A click that lands on the dialog element itself is on the backdrop.
+      if (target === dialog || target.closest('[data-close]')) return dialog.close()
+      const step = target.closest<HTMLElement>('[data-step]')
+      if (step) show(index + Number(step.dataset.step))
+    })
+
+    // Escape is handled natively by <dialog>.
+    dialog.addEventListener('keydown', (event) => {
+      if (shots.length < 2) return
+      if (event.key === 'ArrowLeft') show(index - 1)
+      if (event.key === 'ArrowRight') show(index + 1)
+    })
+  }
+</script>

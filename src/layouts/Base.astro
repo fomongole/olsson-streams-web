@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css'
+import Lightbox from '@/components/Lightbox.astro'
 
 interface Props {
   title: string
@@ -27,5 +28,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://olsson-stre
   </head>
   <body class="min-h-dvh">
     <slot />
+    <Lightbox />
   </body>
 </html>

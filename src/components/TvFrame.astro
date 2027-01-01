@@ -7,9 +7,9 @@ const { label } = Astro.props
 
 <!-- Landscape device frame for TV screenshots — same placeholder contract
      as DeviceFrame: swap the inner ShotArt for real captures later. -->
-<div class="relative mx-auto w-full max-w-[560px]">
-  <div class="rounded-2xl border border-border bg-surface p-2 shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
-    <div class="relative aspect-video overflow-hidden rounded-xl bg-gradient-to-b from-surface-variant to-bg">
+<div class="@container relative mx-auto w-full max-w-[560px]">
+  <div class="rounded-[1.6cqw] bg-black p-[0.8cqw] pb-[1.3cqw] shadow-[0_16px_40px_rgba(0,0,0,0.45)] ring-1 ring-[#46566a]">
+    <div class="relative aspect-video overflow-hidden rounded-[0.8cqw] bg-gradient-to-b from-surface-variant to-bg">
       <slot />
       {label && (
         <p class="absolute inset-x-0 bottom-2.5 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-text-subtle">
@@ -17,7 +17,8 @@ const { label } = Astro.props
         </p>
       )}
     </div>
-    <div class="mx-auto mt-1.5 h-1.5 w-16 rounded-full bg-surface-variant" aria-hidden="true"></div>
-    <div class="mx-auto -mt-0.5 h-2 w-24 rounded-b-lg bg-surface-variant/60" aria-hidden="true"></div>
   </div>
+  <!-- Stand: neck and foot below the panel, outside the bezel. -->
+  <div class="mx-auto h-[2.4cqw] w-[8%] bg-gradient-to-b from-[#1e2c3a] to-[#46566a]" aria-hidden="true"></div>
+  <div class="mx-auto h-[0.9cqw] w-[30%] rounded-full bg-[#46566a]" aria-hidden="true"></div>
 </div>

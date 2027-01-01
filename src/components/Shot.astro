@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string
+  alt: string
+  /** Shown in the viewer's title bar. */
+  title: string
+  /** Screenshots sharing a group can be stepped through in the viewer. */
+  group: string
+  class?: string
+  loading?: 'lazy' | 'eager'
+}
+const { src, alt, title, group, class: imgClass, loading } = Astro.props
+---
+
+<!-- A screenshot inside a device frame. Clicking it opens Lightbox.astro. -->
+<button
+  type="button"
+  class="absolute inset-0 h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-text"
+  aria-label={`Enlarge ${alt}`}
+  data-shot={src}
+  data-title={title}
+  data-group={group}
+>
+  <img src={src} alt={alt} loading={loading} class:list={['h-full w-full object-cover', imgClass]} />
+</button>

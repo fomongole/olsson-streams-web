@@ -49,6 +49,12 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* Freeze the page behind the open screenshot viewer. */
+html:has(#lightbox[open]) {
+  overflow: hidden;
 }
 
 body {

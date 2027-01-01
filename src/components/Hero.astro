@@ -1,6 +1,7 @@
 ---
 import DeviceFrame from './DeviceFrame.astro'
 import TvFrame from './TvFrame.astro'
+import Shot from './Shot.astro'
 import { PWA_URL } from '@/lib/site'
 ---
 
@@ -22,12 +23,12 @@ import { PWA_URL } from '@/lib/site'
     <div class="relative pb-8">
       <div class="w-[88%]">
         <TvFrame>
-          <img src="/screenshots/tv-home.jpg" alt="OlssonStreams on a TV" class="absolute inset-0 h-full w-full object-cover" />
+          <Shot src="/screenshots/tv-home.jpg" alt="OlssonStreams on a TV" title="Smart TV: Home" group="hero" />
         </TvFrame>
       </div>
       <div class="absolute bottom-0 right-0 w-[25%]">
         <DeviceFrame>
-          <img src="/screenshots/android-home.jpg" alt="OlssonStreams on a phone" class="absolute inset-0 h-full w-full object-cover object-top" />
+          <Shot src="/screenshots/android-home.jpg" alt="OlssonStreams on a phone" title="Android app: Home" group="hero" class="object-top" />
         </DeviceFrame>
       </div>
     </div>
