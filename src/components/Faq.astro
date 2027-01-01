@@ -1,0 +1,47 @@
+---
+const faqs = [
+  {
+    q: 'Is OlssonStreams free?',
+    a: 'The apps are free to install. Access to the catalogue runs on a simple access code with monthly pricing — contact us on WhatsApp for current plans.',
+  },
+  {
+    q: 'Does it work on iPhone?',
+    a: 'Yes. Open the web app in Safari, tap Share, then "Add to Home Screen". It installs like a native app, keeps you signed in, and supports offline downloads.',
+  },
+  {
+    q: 'How many devices can I use?',
+    a: 'One access code covers one Android device, one web/iPhone install and one TV pairing simultaneously — so the whole household can watch.',
+  },
+  {
+    q: 'Can I watch offline?',
+    a: 'Yes. Android and the web app both support downloads, so you can save titles and watch without a connection.',
+  },
+  {
+    q: 'Does it work on Smart TVs?',
+    a: 'There is a dedicated Android TV app with a remote-friendly interface. Pair it from your phone or browser — you never type the code with a remote.',
+  },
+  {
+    q: 'How do I get an access code?',
+    a: 'Message us on WhatsApp and we will get you set up. Your access clock starts the first time you redeem the code.',
+  },
+]
+---
+
+<section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-5 py-20 lg:py-28">
+  <div class="reveal text-center">
+    <h2 class="text-[30px] font-bold tracking-tight sm:text-[36px]">Questions, answered</h2>
+  </div>
+  <div class="mt-10 divide-y divide-border/60 rounded-card border border-border bg-surface/50">
+    {faqs.map((faq, index) => (
+      <details class="reveal group px-6 py-5" style={`--reveal-delay: ${index * 40}ms`}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold marker:hidden [&::-webkit-details-marker]:hidden">
+          {faq.q}
+          <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <p class="mt-3 text-[14px] leading-7 text-text-muted">{faq.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

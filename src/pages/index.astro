@@ -1,0 +1,50 @@
+---
+import Base from '@/layouts/Base.astro'
+import Nav from '@/components/Nav.astro'
+import Footer from '@/components/Footer.astro'
+import Hero from '@/components/Hero.astro'
+import Platforms from '@/components/Platforms.astro'
+import Features from '@/components/Features.astro'
+import Screenshots from '@/components/Screenshots.astro'
+import Access from '@/components/Access.astro'
+import Steps from '@/components/Steps.astro'
+import Faq from '@/components/Faq.astro'
+---
+
+<Base
+  title="OlssonStreams — Movies, Series & Ugandan VJ Translations"
+  description="Stream movies, series and Ugandan VJ translations on Android, web, iPhone and Smart TV. One access key, every screen."
+>
+  <Nav path={Astro.url.pathname} />
+  <main>
+    <Hero />
+    <Platforms />
+    <Features />
+    <Screenshots />
+    <Access />
+    <Steps />
+    <Faq />
+
+    <!-- Final CTA -->
+    <section class="mx-auto max-w-6xl px-5 pb-24 pt-4">
+      <div class="reveal relative overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-br from-accent/15 via-surface to-[#4c5fd5]/15 px-8 py-14 text-center">
+        <div class="grid-texture pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <h2 class="relative text-[28px] font-bold tracking-tight sm:text-[36px]">
+          Start watching tonight
+        </h2>
+        <p class="relative mx-auto mt-3 max-w-md text-[14.5px] leading-7 text-text-muted">
+          Get your access code and pick your screen — phone, browser, iPhone or TV.
+        </p>
+        <div class="relative mt-7 flex flex-wrap justify-center gap-3">
+          <a href="/download" class="rounded-full bg-accent-fill px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-accent-fill-pressed">
+            Download options
+          </a>
+          <a href="https://olsson-streams.pages.dev" class="rounded-full border border-border bg-surface/70 px-6 py-3 text-[14px] font-bold text-white transition-colors hover:border-accent/60">
+            Open web app
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

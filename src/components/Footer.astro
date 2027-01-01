@@ -1,0 +1,26 @@
+---
+const year = new Date().getFullYear()
+---
+
+<footer class="border-t border-border/60 bg-surface/40">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      <div>
+        <img src="/brand_wordmark.png" alt="OlssonStreams" width="160" height="44" class="h-7 w-auto" />
+        <p class="mt-3 max-w-sm text-[13px] leading-6 text-text-muted">
+          Movies, series and Ugandan VJ translations — on your phone, browser, and TV.
+        </p>
+      </div>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold text-text-muted" aria-label="Footer">
+        <a href="/download" class="transition-colors hover:text-white">Download</a>
+        <a href="/#features" class="transition-colors hover:text-white">Features</a>
+        <a href="/#faq" class="transition-colors hover:text-white">FAQ</a>
+        <a href="https://olsson-streams.pages.dev" class="transition-colors hover:text-white">Open web app</a>
+      </nav>
+    </div>
+    <div class="mt-10 flex flex-col gap-2 border-t border-border/50 pt-6 text-[12px] text-text-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} OlssonStreams. All rights reserved.</p>
+      <p>Crafted by <span class="font-semibold text-text-muted">Engineer Fred</span></p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+/* Brand fonts — same Sora weights the apps register (400/600/700). */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/sora-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/sora-600.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/sora-700.ttf') format('truetype');
+}
+
+@theme {
+  --color-bg: #0e1621;
+  --color-surface: #17212b;
+  --color-surface-variant: #242f3d;
+  --color-border: #2b3a4c;
+  --color-outline: #1e2c3a;
+  --color-accent: #1a7bbf;
+  --color-accent-pressed: #156da4;
+  --color-accent-fill: #1a7bbf;
+  --color-accent-fill-pressed: #156da4;
+  --color-accent-text: #2f9be8;
+  --color-gold: #f6a800;
+  --color-success: #4fae4e;
+  --color-text: #ffffff;
+  --color-text-muted: #8b99a8;
+  --color-text-subtle: #728290;
+
+  --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-chip: 6px;
+  --radius-input: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+/* Scroll-reveal: elements start hidden only when JS is present (the
+   .js class is set by the reveal script in Base.astro), so no-JS visitors
+   and crawlers always see full content. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Cinematic helpers */
+.text-gradient {
+  background: linear-gradient(100deg, #ffffff 20%, var(--color-accent-text) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 70% 10%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 15% 85%, color-mix(in srgb, #4c5fd5 16%, transparent), transparent 70%);
+}
+
+.grid-texture {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-border) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-border) 35%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 30%, black 30%, transparent 100%);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}

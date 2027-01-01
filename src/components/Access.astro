@@ -1,0 +1,55 @@
+---
+const points = [
+  {
+    title: 'One code unlocks everything',
+    body: 'A single access code covers your Android app, web app, iPhone install and TV — each on its own device slot.',
+  },
+  {
+    title: 'Time-based access',
+    body: 'Access runs on a simple monthly clock that starts the first time you redeem your code. No contracts.',
+  },
+  {
+    title: 'Offline by design',
+    body: 'Download titles while you have data and watch them anywhere — downloads are part of the plan, not an upsell trap.',
+  },
+  {
+    title: 'TV pairing, made simple',
+    body: 'The TV never needs your access code typed with a remote. Pair it from your phone or browser in seconds.',
+  },
+]
+---
+
+<section id="access" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20 lg:py-28">
+  <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div class="reveal">
+      <h2 class="text-[30px] font-bold tracking-tight sm:text-[36px]">One key. Every device.</h2>
+      <p class="mt-4 text-[15px] leading-7 text-text-muted">
+        OlssonStreams is account-first: redeem your access code once and your
+        library, progress and downloads follow you across phone, browser, iPhone
+        and TV.
+      </p>
+      <a
+        href="/download"
+        class="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-fill px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-accent-fill-pressed"
+      >
+        See download options
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+      </a>
+    </div>
+
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {points.map((point, index) => (
+        <li
+          class="reveal rounded-card border border-border bg-surface p-5"
+          style={`--reveal-delay: ${index * 80}ms`}
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-[13px] font-bold text-accent-text">
+            {index + 1}
+          </span>
+          <h3 class="mt-3 text-[15px] font-bold">{point.title}</h3>
+          <p class="mt-1.5 text-[13px] leading-6 text-text-muted">{point.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
