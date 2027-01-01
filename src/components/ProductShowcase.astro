@@ -1,11 +1,13 @@
 ---
 import DeviceFrame from './DeviceFrame.astro'
 import TvFrame from './TvFrame.astro'
+import DesktopFrame from './DesktopFrame.astro'
 import ShotArt from './ShotArt.astro'
 
 interface Shot {
   label: string
-  art: string
+  art?: string
+  src?: string
 }
 
 interface Props {
@@ -15,14 +17,14 @@ interface Props {
   lead: string
   bullets: string[]
   cta: { label: string; href: string }
-  variant: 'phone' | 'tv'
+  variant: 'phone' | 'tv' | 'desktop'
   shots: Shot[]
   reverse?: boolean
 }
 
 const { id, eyebrow, title, lead, bullets, cta, variant, shots, reverse = false } = Astro.props
-const Frame = variant === 'tv' ? TvFrame : DeviceFrame
-const galleryCols = variant === 'tv' ? 'sm:grid-cols-2' : 'grid-cols-2'
+const Frame = variant === 'tv' ? TvFrame : variant === 'desktop' ? DesktopFrame : DeviceFrame
+const galleryCols = variant === 'phone' ? 'grid-cols-2' : 'sm:grid-cols-2'
 ---
 
 <section id={id} class="scroll-mt-20 border-y border-border/50 bg-surface/30">
@@ -54,7 +56,11 @@ const galleryCols = variant === 'tv' ? 'sm:grid-cols-2' : 'grid-cols-2'
       {shots.map((shot, index) => (
         <div class="reveal" style={`--reveal-delay: ${index * 90}ms`}>
           <Frame label={shot.label}>
-            <ShotArt kind={shot.art} />
+            {shot.src !== undefined ? (
+              <img src={shot.src} alt={shot.label} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+            ) : (
+              <ShotArt kind={shot.art ?? 'shelves'} />
+            )}
           </Frame>
         </div>
       ))}

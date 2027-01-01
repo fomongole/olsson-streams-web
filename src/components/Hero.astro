@@ -43,17 +43,13 @@ import { PWA_URL } from '@/lib/site'
 
     <div class="reveal relative hidden justify-center lg:flex" style="--reveal-delay: 120ms">
       <div class="animate-float-slow">
-        <DeviceFrame label="Screenshot placeholder">
-          <div class="absolute inset-0 flex flex-col gap-3 p-4 pt-12">
-            <div class="h-24 rounded-xl bg-gradient-to-br from-accent/50 to-[#4c5fd5]/40" />
-            <div class="h-3 w-3/4 rounded bg-white/15" />
-            <div class="h-3 w-1/2 rounded bg-white/10" />
-            <div class="mt-2 grid grid-cols-3 gap-2">
-              {Array.from({ length: 6 }).map(() => (
-                <div class="aspect-[2/3] rounded-lg bg-surface-variant" />
-              ))}
-            </div>
-          </div>
+        <DeviceFrame label="OlssonStreams app">
+          <img
+            src="/screenshots/android-home.jpg"
+            alt="OlssonStreams home screen"
+            class="absolute inset-0 h-full w-full object-cover object-top"
+            loading="eager"
+          />
         </DeviceFrame>
       </div>
       <div class="absolute -right-4 top-16 w-40 rotate-6 rounded-2xl border border-border bg-surface p-3 shadow-xl">
