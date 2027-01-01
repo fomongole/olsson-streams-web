@@ -42,11 +42,7 @@ const hasTvApk = tvVersion.apkUrl !== ''
         <a
           href={version.apkUrl}
           download
-          class={`inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3 text-[14px] font-bold transition-colors ${
-            hasApk
-              ? 'bg-accent-fill text-white hover:bg-accent-fill-pressed'
-              : 'pointer-events-none bg-surface-variant text-text-subtle'
-          }`}
+          class={`btn btn-md shrink-0 ${hasApk ? 'btn-primary' : 'pointer-events-none bg-surface-variant text-text-subtle'}`}
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
           Download APK
@@ -73,10 +69,7 @@ const hasTvApk = tvVersion.apkUrl !== ''
             and Edge you can also install it as an app from the address bar.
           </p>
         </div>
-        <a
-          href={PWA_URL}
-          class="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-surface-variant px-6 py-3 text-[14px] font-bold text-white transition-colors hover:border-accent/60"
-        >
+        <a href={PWA_URL} class="btn btn-ghost btn-md shrink-0">
           Open olsson-streams.pages.dev
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
         </a>
@@ -144,11 +137,7 @@ const hasTvApk = tvVersion.apkUrl !== ''
           <a
             href={tvVersion.apkUrl}
             download
-            class={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-[14px] font-bold transition-colors ${
-              hasTvApk
-                ? 'bg-accent-fill text-white hover:bg-accent-fill-pressed'
-                : 'pointer-events-none bg-surface-variant text-text-subtle'
-            }`}
+            class={`btn btn-md ${hasTvApk ? 'btn-primary' : 'pointer-events-none bg-surface-variant text-text-subtle'}`}
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
             Download TV APK

@@ -1,22 +1,5 @@
 ---
-const points = [
-  {
-    title: 'One code unlocks everything',
-    body: 'A single access code covers your Android app, web app, iPhone install and TV — each on its own device slot.',
-  },
-  {
-    title: 'Time-based access',
-    body: 'Access runs on a simple monthly clock that starts the first time you redeem your code. No contracts.',
-  },
-  {
-    title: 'Offline by design',
-    body: 'Download titles while you have data and watch them anywhere — downloads are part of the plan, not an upsell trap.',
-  },
-  {
-    title: 'TV pairing, made simple',
-    body: 'The TV never needs your access code typed with a remote. Pair it from your phone or browser in seconds.',
-  },
-]
+import { ACCESS_POINTS } from '@/data/content'
 ---
 
 <section id="access" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20 lg:py-28">
@@ -28,17 +11,14 @@ const points = [
         library, progress and downloads follow you across phone, browser, iPhone
         and TV.
       </p>
-      <a
-        href="/download"
-        class="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-fill px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-accent-fill-pressed"
-      >
+      <a href="/download" class="btn btn-primary btn-md mt-6">
         See download options
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
       </a>
     </div>
 
     <ul class="grid gap-4 sm:grid-cols-2">
-      {points.map((point, index) => (
+      {ACCESS_POINTS.map((point, index) => (
         <li
           class="reveal rounded-card border border-border bg-surface p-5"
           style={`--reveal-delay: ${index * 80}ms`}

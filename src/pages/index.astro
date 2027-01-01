@@ -9,6 +9,10 @@ import Features from '@/components/Features.astro'
 import Access from '@/components/Access.astro'
 import Steps from '@/components/Steps.astro'
 import Faq from '@/components/Faq.astro'
+import { fetchAppVersion, PWA_URL } from '@/lib/site'
+import { SHOWCASES } from '@/data/content'
+
+const version = await fetchAppVersion()
 ---
 
 <Base
@@ -18,71 +22,11 @@ import Faq from '@/components/Faq.astro'
   <Nav path={Astro.url.pathname} />
   <main>
     <Hero />
-    <Platforms />
+    <Platforms version={version} />
 
-    <ProductShowcase
-      id="android-app"
-      eyebrow="Android app"
-      title="The full cinema in your pocket"
-      lead="The native Android app is the flagship experience — fast, offline-ready, and always up to date. Sideload the APK once and it keeps itself current."
-      bullets={[
-        'Offline downloads with smart storage management',
-        'Continue watching synced across devices',
-        'Picture-in-picture and background playback',
-        'New-release notifications the moment they drop',
-      ]}
-      cta={{ label: 'Download for Android', href: '/download#android' }}
-      variant="phone"
-      shots={[
-        { label: 'Home', src: '/screenshots/android-home.jpg' },
-        { label: 'Details', src: '/screenshots/android-details.jpg' },
-        { label: 'Player', src: '/screenshots/android-player.jpg' },
-        { label: 'Search', src: '/screenshots/android-search.jpg' },
-      ]}
-    />
-
-    <ProductShowcase
-      id="web-app"
-      eyebrow="Web & iPhone"
-      title="No install needed — or install it anyway"
-      lead="Open OlssonStreams in any browser and start watching instantly. On iPhone, add it to your home screen for a native feel with offline downloads."
-      bullets={[
-        'Works on desktop, laptop, Android and iPhone browsers',
-        'Installable PWA — app icon, full screen, offline support',
-        'Same account, progress and downloads as the Android app',
-        'Zero app-store friction — just open and watch',
-      ]}
-      cta={{ label: 'Open the web app', href: 'https://olsson-streams.pages.dev' }}
-      variant="desktop"
-      reverse
-      shots={[
-        { label: 'Home', src: '/screenshots/web-home.jpg' },
-        { label: 'Search', src: '/screenshots/web-search.jpg' },
-        { label: 'Details', src: '/screenshots/web-details.jpg' },
-        { label: 'Player', src: '/screenshots/web-player.jpg' },
-      ]}
-    />
-
-    <ProductShowcase
-      id="tv-app"
-      eyebrow="Smart TV"
-      title="Built for the living room"
-      lead="A dedicated Android TV app designed for the 10-foot experience — lean-back browsing, big artwork, and remote-first navigation."
-      bullets={[
-        'D-pad friendly rails and grids',
-        'Pair from your phone — never type codes with a remote',
-        'Your own device slot on the same access code',
-        'In-app updates keep the TV current',
-      ]}
-      cta={{ label: 'TV download & setup', href: '/download#tv' }}
-      variant="tv"
-      shots={[
-        { label: 'Home', src: '/screenshots/tv-home.jpg' },
-        { label: 'Explore', src: '/screenshots/tv-explorer.jpg' },
-        { label: 'Series', src: '/screenshots/tv-series-detail.jpg' },
-        { label: 'Search', src: '/screenshots/tv-search.jpg' },
-      ]}
-    />
+    {SHOWCASES.map((showcase) => (
+      <ProductShowcase {...showcase} />
+    ))}
 
     <Features />
     <Access />
@@ -100,10 +44,10 @@ import Faq from '@/components/Faq.astro'
           New access codes come with a free month — get yours and pick your screen.
         </p>
         <div class="relative mt-7 flex flex-wrap justify-center gap-3">
-          <a href="/download" class="rounded-full bg-accent-fill px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-accent-fill-pressed">
+          <a href="/download" class="btn btn-primary btn-md">
             Download options
           </a>
-          <a href="https://olsson-streams.pages.dev" class="rounded-full border border-border bg-surface/70 px-6 py-3 text-[14px] font-bold text-white transition-colors hover:border-accent/60">
+          <a href={PWA_URL} class="btn btn-ghost btn-md">
             Open web app
           </a>
         </div>

@@ -1,18 +1,5 @@
 ---
-const steps = [
-  {
-    title: 'Get your access code',
-    body: 'Reach out on WhatsApp to get a code — monthly access is simple and affordable.',
-  },
-  {
-    title: 'Install or open',
-    body: 'Download the Android APK, add the web app to your iPhone home screen, or just open it in any browser.',
-  },
-  {
-    title: 'Redeem & press play',
-    body: 'Enter your code once, pick a title, and start watching — your progress syncs everywhere.',
-  },
-]
+import { STEPS } from '@/data/content'
 ---
 
 <section class="border-y border-border/50 bg-surface/30">
@@ -21,7 +8,7 @@ const steps = [
       <h2 class="text-[30px] font-bold tracking-tight sm:text-[36px]">Up and watching in minutes</h2>
     </div>
     <ol class="mt-12 grid gap-6 md:grid-cols-3">
-      {steps.map((step, index) => (
+      {STEPS.map((step, index) => (
         <li class="reveal relative rounded-card border border-border bg-bg p-6" style={`--reveal-delay: ${index * 100}ms`}>
           <span class="text-gradient text-[44px] font-bold leading-none">{index + 1}</span>
           <h3 class="mt-3 text-[16px] font-bold">{step.title}</h3>

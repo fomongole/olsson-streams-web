@@ -1,47 +1,7 @@
 ---
-const features = [
-  {
-    icon: 'popcorn',
-    title: 'Movies & series',
-    body: 'A unified catalogue of films and full TV seasons with episode guides, ratings, and synopses.',
-  },
-  {
-    icon: 'translate',
-    title: 'Ugandan VJ translations',
-    body: 'A dedicated collection of Ugandan video jockey translations you will not find anywhere else.',
-  },
-  {
-    icon: 'download',
-    title: 'Offline downloads',
-    body: 'Save titles to your device and keep watching on the move — even with no connection.',
-  },
-  {
-    icon: 'history',
-    title: 'Continue watching',
-    body: 'Pick up exactly where you left off across every device you use.',
-  },
-  {
-    icon: 'notifications',
-    title: 'New-release alerts',
-    body: 'Push notifications when new movies, series and translations land.',
-  },
-  {
-    icon: 'search',
-    title: 'Search everything',
-    body: 'Find titles by name, genre, VJ, or language in one fast search.',
-  },
-  {
-    icon: 'moon',
-    title: 'Built for late-night binges',
-    body: 'A cinematic dark UI with ambient visuals that stays out of the way.',
-  },
-  {
-    icon: 'devices',
-    title: 'One key, every screen',
-    body: 'Your access code unlocks Android, web, iPhone and TV — manage them together.',
-  },
-]
+import { FEATURES } from '@/data/content'
 
+// Icon stroke paths keyed by feature.icon — presentation detail, stays here.
 const paths: Record<string, string> = {
   popcorn:
     'M4 5h16v6a8 8 0 0 1-16 0V5Zm8 14v3M8 3v2M16 3v2',
@@ -70,7 +30,7 @@ const paths: Record<string, string> = {
   </div>
 
   <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {features.map((feature, index) => (
+    {FEATURES.map((feature, index) => (
       <article
         class="reveal rounded-card border border-border bg-surface p-5 transition-colors hover:border-accent/50"
         style={`--reveal-delay: ${(index % 4) * 70}ms`}

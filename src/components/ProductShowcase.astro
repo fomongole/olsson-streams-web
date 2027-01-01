@@ -2,25 +2,9 @@
 import DeviceFrame from './DeviceFrame.astro'
 import TvFrame from './TvFrame.astro'
 import DesktopFrame from './DesktopFrame.astro'
-import ShotArt from './ShotArt.astro'
+import type { Showcase } from '@/data/content'
 
-interface Shot {
-  label: string
-  art?: string
-  src?: string
-}
-
-interface Props {
-  id: string
-  eyebrow: string
-  title: string
-  lead: string
-  bullets: string[]
-  cta: { label: string; href: string }
-  variant: 'phone' | 'tv' | 'desktop'
-  shots: Shot[]
-  reverse?: boolean
-}
+type Props = Showcase
 
 const { id, eyebrow, title, lead, bullets, cta, variant, shots, reverse = false } = Astro.props
 const Frame = variant === 'tv' ? TvFrame : variant === 'desktop' ? DesktopFrame : DeviceFrame
@@ -43,10 +27,7 @@ const galleryCols = variant === 'phone' ? 'grid-cols-2' : 'sm:grid-cols-2'
           </li>
         ))}
       </ul>
-      <a
-        href={cta.href}
-        class="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-fill px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-accent-fill-pressed"
-      >
+      <a href={cta.href} class="btn btn-primary btn-md mt-7">
         {cta.label}
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
       </a>
@@ -56,11 +37,7 @@ const galleryCols = variant === 'phone' ? 'grid-cols-2' : 'sm:grid-cols-2'
       {shots.map((shot, index) => (
         <div class="reveal" style={`--reveal-delay: ${index * 90}ms`}>
           <Frame label={shot.label}>
-            {shot.src !== undefined ? (
-              <img src={shot.src} alt={shot.label} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
-            ) : (
-              <ShotArt kind={shot.art ?? 'shelves'} />
-            )}
+            <img src={shot.src} alt={shot.label} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
           </Frame>
         </div>
       ))}

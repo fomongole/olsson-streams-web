@@ -1,7 +1,10 @@
 ---
-import { fetchAppVersion, PWA_URL } from '@/lib/site'
+import { PWA_URL, type AppVersionInfo } from '@/lib/site'
 
-const version = await fetchAppVersion()
+interface Props {
+  version: AppVersionInfo
+}
+const { version } = Astro.props
 const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersionName}` : 'Latest'
 ---
 
@@ -29,10 +32,7 @@ const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersio
           The full native experience — offline downloads, picture-in-picture,
           Chromecast-ready player, and automatic updates.
         </p>
-        <a
-          href="/download#android"
-          class="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-accent-fill px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-accent-fill-pressed"
-        >
+        <a href="/download#android" class="btn btn-primary btn-sm mt-5 w-fit">
           Download APK
           <span class="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold">{versionLabel}</span>
         </a>
@@ -52,16 +52,10 @@ const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersio
           an app-like experience with offline downloads.
         </p>
         <div class="mt-5 flex flex-wrap gap-2">
-          <a
-            href={PWA_URL}
-            class="inline-flex items-center gap-2 rounded-full bg-accent-fill px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-accent-fill-pressed"
-          >
+          <a href={PWA_URL} class="btn btn-primary btn-sm">
             Open web app
           </a>
-          <a
-            href="/download#iphone"
-            class="inline-flex items-center rounded-full border border-border px-5 py-2.5 text-[13px] font-bold text-text-muted transition-colors hover:border-accent/60 hover:text-white"
-          >
+          <a href="/download#iphone" class="btn btn-ghost btn-sm">
             iPhone setup
           </a>
         </div>
@@ -80,10 +74,7 @@ const versionLabel = version.latestVersionName !== '' ? `v${version.latestVersio
           A 10-foot experience built for the living room — lean-back browsing,
           big posters, and remote-first navigation.
         </p>
-        <a
-          href="/download#tv"
-          class="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-border px-5 py-2.5 text-[13px] font-bold text-text-muted transition-colors hover:border-accent/60 hover:text-white"
-        >
+        <a href="/download#tv" class="btn btn-ghost btn-sm mt-5 w-fit">
           TV setup
         </a>
       </article>
