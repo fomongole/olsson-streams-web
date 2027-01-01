@@ -16,9 +16,9 @@ const hasTvApk = tvVersion.apkUrl !== ''
   title="Download OlssonStreams — Android, iPhone & TV"
   description="Download the OlssonStreams Android APK, install the web app on iPhone, or set up the Smart TV app."
 >
-  <Nav path={Astro.url.pathname} />
+  <Nav />
   <main class="mx-auto max-w-4xl px-5 pb-24 pt-28 lg:pt-36">
-    <header class="reveal text-center">
+    <header class="text-center">
       <h1 class="text-[34px] font-bold tracking-tight sm:text-[44px]">Get OlssonStreams</h1>
       <p class="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-text-muted">
         Pick your platform below. Every install uses the same access code —
@@ -27,7 +27,7 @@ const hasTvApk = tvVersion.apkUrl !== ''
     </header>
 
     <!-- Android -->
-    <section id="android" class="reveal mt-12 scroll-mt-24 rounded-card border border-border bg-surface p-6 sm:p-8">
+    <section id="android" class="mt-12 scroll-mt-24 rounded-card border border-border bg-surface p-6 sm:p-8">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div class="flex items-center gap-3">
@@ -60,10 +60,10 @@ const hasTvApk = tvVersion.apkUrl !== ''
     </section>
 
     <!-- Web / all browsers -->
-    <section class="reveal mt-4 rounded-card border border-border bg-surface p-6 sm:p-8">
+    <section class="mt-4 rounded-card border border-border bg-surface p-6 sm:p-8">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 class="text-[20px] font-bold">Web app — any browser</h2>
+          <h2 class="text-[20px] font-bold">Web app for any browser</h2>
           <p class="mt-2 max-w-lg text-[13.5px] leading-6 text-text-muted">
             Nothing to install on desktop, laptop or Android browsers. On Chrome
             and Edge you can also install it as an app from the address bar.
@@ -77,7 +77,7 @@ const hasTvApk = tvVersion.apkUrl !== ''
     </section>
 
     <!-- iPhone -->
-    <section id="iphone" class="reveal mt-4 scroll-mt-24 rounded-card border border-border bg-surface p-6 sm:p-8">
+    <section id="iphone" class="mt-4 scroll-mt-24 rounded-card border border-border bg-surface p-6 sm:p-8">
       <h2 class="text-[20px] font-bold">iPhone &amp; iPad</h2>
       <p class="mt-2 max-w-lg text-[13.5px] leading-6 text-text-muted">
         iOS can't sideload APKs, but the web app installs to your home screen and
@@ -120,11 +120,11 @@ const hasTvApk = tvVersion.apkUrl !== ''
     </section>
 
     <!-- TV -->
-    <section id="tv" class="reveal mt-4 scroll-mt-24 rounded-card border border-border bg-surface p-6 sm:p-8">
+    <section id="tv" class="mt-4 scroll-mt-24 rounded-card border border-border bg-surface p-6 sm:p-8">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div class="flex items-center gap-3">
-            <h2 class="text-[20px] font-bold">Smart TV — Android TV</h2>
+            <h2 class="text-[20px] font-bold">Android TV</h2>
             <span class="rounded-full bg-accent/15 px-2.5 py-1 text-[11px] font-bold text-accent-text">{tvVersionLabel}</span>
           </div>
           <p class="mt-2 max-w-lg text-[13.5px] leading-6 text-text-muted">
@@ -162,7 +162,7 @@ const hasTvApk = tvVersion.apkUrl !== ''
       </p>
     </section>
 
-    <p class="reveal mt-10 text-center text-[13px] leading-6 text-text-muted">
+    <p class="mt-10 text-center text-[13px] leading-6 text-text-muted">
       Already have an access code? Redeem it in the app after installing —
       your monthly clock starts on first use.
       <a href="https://wa.me/256754348118" class="font-bold text-accent-text hover:text-white">WhatsApp us</a>

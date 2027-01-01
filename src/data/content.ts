@@ -35,7 +35,7 @@ export const FEATURES: Feature[] = [
   {
     icon: 'download',
     title: 'Offline downloads',
-    body: 'Save titles to your device and keep watching on the move — even with no connection.',
+    body: 'Save titles to your device and keep watching on the move, even with no connection.',
   },
   {
     icon: 'history',
@@ -51,16 +51,6 @@ export const FEATURES: Feature[] = [
     icon: 'search',
     title: 'Search everything',
     body: 'Find titles by name, genre, VJ, or language in one fast search.',
-  },
-  {
-    icon: 'moon',
-    title: 'Built for late-night binges',
-    body: 'A cinematic dark UI with ambient visuals that stays out of the way.',
-  },
-  {
-    icon: 'devices',
-    title: 'One key, every screen',
-    body: 'Your access code unlocks Android, web, iPhone and TV — manage them together.',
   },
 ]
 
@@ -105,7 +95,7 @@ export const SHOWCASES: Showcase[] = [
   {
     id: 'web-app',
     eyebrow: 'Web & iPhone',
-    title: 'No install needed — or install it anyway',
+    title: 'No install needed, or add it to your phone',
     lead: 'Open OlssonStreams in any browser and start watching instantly. On iPhone, add it to your home screen for a native feel with offline downloads.',
     bullets: [
       'Works on desktop, laptop, Android and iPhone browsers',
@@ -127,7 +117,7 @@ export const SHOWCASES: Showcase[] = [
     id: 'tv-app',
     eyebrow: 'Smart TV',
     title: 'Built for the living room',
-    lead: 'A dedicated Android TV app designed for the 10-foot experience — lean-back browsing, big artwork, and remote-first navigation.',
+    lead: 'A dedicated Android TV app designed for the 10-foot experience, with lean-back browsing, big artwork, and remote-first navigation.',
     bullets: [
       'D-pad friendly rails and grids',
       'Pair from your phone — never type codes with a remote',
@@ -153,7 +143,7 @@ export interface AccessPoint {
 export const ACCESS_POINTS: AccessPoint[] = [
   {
     title: 'One code unlocks everything',
-    body: 'A single access code covers your Android app, web app, iPhone install and TV — each on its own device slot.',
+    body: 'A single access code covers your Android app, web app, iPhone install and TV, each on its own device slot.',
   },
   {
     title: 'Time-based access',
@@ -161,7 +151,7 @@ export const ACCESS_POINTS: AccessPoint[] = [
   },
   {
     title: 'Offline by design',
-    body: 'Download titles while you have data and watch them anywhere — downloads are part of the plan, not an upsell trap.',
+    body: 'Download titles while you have data and watch them anywhere. Downloads are part of the plan, not an upsell trap.',
   },
   {
     title: 'TV pairing, made simple',
@@ -177,7 +167,7 @@ export interface Step {
 export const STEPS: Step[] = [
   {
     title: 'Get your access code',
-    body: 'Reach out on WhatsApp to get a code — new codes include a free month of streaming.',
+    body: 'Reach out on WhatsApp to get a code. New codes include a free month of streaming.',
   },
   {
     title: 'Install or open',
@@ -185,7 +175,7 @@ export const STEPS: Step[] = [
   },
   {
     title: 'Redeem & press play',
-    body: 'Enter your code once, pick a title, and start watching — your progress syncs everywhere.',
+    body: 'Enter your code once, pick a title, and start watching. Your progress syncs everywhere.',
   },
 ]
 
@@ -197,7 +187,7 @@ export interface Faq {
 export const FAQS: Faq[] = [
   {
     q: 'Is OlssonStreams free?',
-    a: 'Every new access code comes with a free month of streaming — after that, monthly access is simple and affordable. The apps themselves are always free to install.',
+    a: 'Every new access code comes with a free month of streaming. After that, monthly access is simple and affordable. The apps themselves are always free to install.',
   },
   {
     q: 'Does it work on iPhone?',
@@ -205,7 +195,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How many devices can I use?',
-    a: 'One access code covers one Android device, one web/iPhone install and one TV pairing simultaneously — so the whole household can watch.',
+    a: 'One access code covers one Android device, one web/iPhone install and one TV pairing at the same time, so the whole household can watch.',
   },
   {
     q: 'Can I watch offline?',
@@ -213,7 +203,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Does it work on Smart TVs?',
-    a: 'There is a dedicated Android TV app with a remote-friendly interface. Pair it from your phone or browser — you never type the code with a remote.',
+    a: 'There is a dedicated Android TV app with a remote-friendly interface. Pair it from your phone or browser, so you never type the code with a remote.',
   },
   {
     q: 'How do I get an access code?',

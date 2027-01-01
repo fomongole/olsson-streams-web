@@ -2,13 +2,13 @@
 import { FAQS } from '@/data/content'
 ---
 
-<section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-5 py-20 lg:py-28">
-  <div class="reveal text-center">
+<section id="faq" class="mx-auto grid max-w-6xl scroll-mt-20 items-start gap-8 px-5 py-20 lg:grid-cols-[1fr_2fr] lg:py-24">
+  <div>
     <h2 class="text-[30px] font-bold tracking-tight sm:text-[36px]">Questions, answered</h2>
   </div>
-  <div class="mt-10 divide-y divide-border/60 rounded-card border border-border bg-surface/50">
+  <div class="divide-y divide-border border-y border-border">
     {FAQS.map((faq, index) => (
-      <details class="reveal group px-6 py-5" style={`--reveal-delay: ${index * 40}ms`}>
+      <details class="group py-5">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold marker:hidden [&::-webkit-details-marker]:hidden">
           {faq.q}
           <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

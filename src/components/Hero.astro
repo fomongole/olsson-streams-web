@@ -1,49 +1,33 @@
 ---
 import DeviceFrame from './DeviceFrame.astro'
+import TvFrame from './TvFrame.astro'
 import { PWA_URL } from '@/lib/site'
 ---
 
-<section class="hero-glow relative overflow-hidden">
-  <div class="grid-texture pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-32 sm:pt-36 lg:grid-cols-[1.3fr_0.7fr] lg:pb-28 lg:pt-40">
-    <div class="reveal">
-      <p class="text-[12px] font-bold uppercase tracking-[0.28em] text-accent-text">
-        Cinema, everywhere
-      </p>
-      <h1 class="mt-4 text-[42px] font-bold leading-[1.05] tracking-tight sm:text-[56px] lg:text-[52px] xl:text-[60px]">
-        Your movies &amp; series.
-        <br class="hidden sm:block" />
-        <span class="text-gradient">Every screen you own.</span>
+<section class="border-b border-border">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-28 lg:grid-cols-[0.85fr_1.15fr] lg:pb-24 lg:pt-36">
+    <div>
+      <h1 class="text-balance text-[38px] font-bold leading-[1.1] tracking-tight sm:text-[52px] lg:text-[48px] xl:text-[54px]">
+        Your movies and series, on every screen you own.
       </h1>
-      <p class="mt-5 max-w-xl text-[15px] leading-7 text-text-muted sm:text-[17px]">
-        OlssonStreams brings a full cinema catalogue — movies, series, and Ugandan VJ
-        translations — to Android, the web, iPhone, and your TV. One access key,
-        every device.
+      <p class="mt-5 max-w-xl text-[16px] leading-7 text-text-muted">
+        Films, series and Ugandan VJ translations on Android, iPhone, the web and your TV, all with one access code.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href={PWA_URL} class="btn btn-primary btn-md">
-          Watch in your browser
-        </a>
-        <a href="/download" class="btn btn-ghost btn-md">
-          Get the app
-        </a>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={PWA_URL} class="btn btn-primary btn-md">Watch in your browser</a>
+        <a href="/download" class="btn btn-ghost btn-md">Get the app</a>
       </div>
-      <dl class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-text-muted">
-        <div><dt class="sr-only">Platforms</dt><dd><span class="font-bold text-white">4</span> platforms</dd></div>
-        <div><dd><span class="font-bold text-white">Offline</span> downloads</dd></div>
-        <div><dd><span class="font-bold text-white">Free</span> to install</dd></div>
-      </dl>
+      <p class="mt-4 text-[13px] text-text-subtle">Free to install. New access codes include a free month.</p>
     </div>
-
-    <div class="reveal relative hidden justify-center lg:flex" style="--reveal-delay: 120ms">
-      <div class="animate-float-slow relative w-full max-w-[300px]">
+    <div class="relative pb-8">
+      <div class="w-[88%]">
+        <TvFrame>
+          <img src="/screenshots/tv-home.jpg" alt="OlssonStreams on a TV" class="absolute inset-0 h-full w-full object-cover" />
+        </TvFrame>
+      </div>
+      <div class="absolute bottom-0 right-0 w-[25%]">
         <DeviceFrame>
-          <img
-            src="/screenshots/android-home.jpg"
-            alt="OlssonStreams home screen"
-            class="absolute inset-0 h-full w-full object-cover object-top"
-            loading="eager"
-          />
+          <img src="/screenshots/android-home.jpg" alt="OlssonStreams on a phone" class="absolute inset-0 h-full w-full object-cover object-top" />
         </DeviceFrame>
       </div>
     </div>

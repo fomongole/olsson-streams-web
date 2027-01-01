@@ -27,22 +27,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://olsson-stre
   </head>
   <body class="min-h-dvh">
     <slot />
-    <script>
-      // Reveal-on-scroll; the .js class gates the hidden initial state so
-      // content is never invisible without JavaScript.
-      document.documentElement.classList.add('js')
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible')
-              observer.unobserve(entry.target)
-            }
-          }
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
-      )
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
-    </script>
   </body>
 </html>

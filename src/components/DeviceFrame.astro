@@ -9,11 +9,8 @@ const { label } = Astro.props
 <!-- Placeholder device frame for screenshots — swap the inner content for
      real captures later; the frame styling stays. -->
 <div class="relative mx-auto w-full max-w-[300px]">
-  <div class="rounded-[2.4rem] border border-border bg-surface p-2 shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
-    <div class="relative aspect-[9/19.5] overflow-hidden rounded-[1.9rem] bg-gradient-to-b from-surface-variant to-bg">
-      <div class="absolute inset-x-0 top-0 flex justify-center pt-2.5">
-        <span class="h-5 w-24 rounded-full bg-bg" />
-      </div>
+  <div class="rounded-[13%/6%] border border-border bg-surface p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
+    <div class="relative aspect-[9/19.5] overflow-hidden rounded-[11%/5%] bg-bg">
       <slot />
       {label && (
         <p class="absolute inset-x-0 bottom-3 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-text-subtle">
